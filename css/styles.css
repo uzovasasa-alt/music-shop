@@ -556,7 +556,7 @@ legend {
   .burger {
     display: none;
   }
-  site-header__nav {
+  .site-header__nav {
     display: flex;
   }
 }

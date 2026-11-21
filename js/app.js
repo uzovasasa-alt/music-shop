@@ -85,39 +85,44 @@ function initQuickView() {
 }
 
 function initTabs() {
-  const tabs = document.querySelector(".tabs");
-  if (!tabs) return;
+  const allTabs = document.querySelectorAll(".tabs");
+  if (allTabs.length === 0) return;
 
-  tabs.querySelector(".tabs__nav").addEventListener("click", (event) => {
-    const button = event.target.closest(".tabs__btn");
-    if (!button) return;
+  allTabs.forEach((tabs) => {
+    tabs.querySelector(".tabs__nav").addEventListener("click", (event) => {
+      const button = event.target.closest(".tabs__btn");
+      if (!button) return;
 
-    const targetId = button.dataset.tab;
+      const targetId = button.dataset.tab;
 
-    tabs.querySelectorAll(".tabs__btn").forEach((b) => {
-      const isActive = b === button;
-      b.classList.toggle("is-active", isActive);
-      b.setAttribute("aria-selected", String(isActive));
-    });
+      tabs.querySelectorAll(".tabs__btn").forEach((b) => {
+        const isActive = b === button;
+        b.classList.toggle("is-active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
 
-    tabs.querySelectorAll(".tabs__panel").forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== targetId;
+      tabs.querySelectorAll(".tabs__panel").forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== targetId;
+      });
     });
   });
 }
-
 function initAccordion() {
-  const accordion = document.querySelector(".accordion");
-  if (!accordion) return;
+  const allAccordions = document.querySelectorAll(".accordion");
+  if (allAccordions.length === 0) return;
 
-  accordion.addEventListener("click", (event) => {
-    const button = event.target.closest(".accordion__btn");
-    if (!button) return;
+  allAccordions.forEach((accordion) => {
+    accordion.addEventListener("click", (event) => {
+      const button = event.target.closest(".accordion__btn");
+      if (!button) return;
 
-    const panel = document.getElementById(button.getAttribute("aria-controls"));
-    const willOpen = button.getAttribute("aria-expanded") !== "true";
+      const panel = document.getElementById(
+        button.getAttribute("aria-controls"),
+      );
+      const willOpen = button.getAttribute("aria-expanded") !== "true";
 
-    button.setAttribute("aria-expanded", String(willOpen));
-    panel.hidden = !willOpen;
+      button.setAttribute("aria-expanded", String(willOpen));
+      panel.hidden = !willOpen;
+    });
   });
 }
