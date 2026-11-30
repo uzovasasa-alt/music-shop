@@ -621,7 +621,6 @@ legend {
   background: var(--color-primary-dark);
 }
 
-/* ===== Табы ===== */
 .tabs__nav {
   display: flex;
   gap: 0.5rem;
@@ -685,4 +684,17 @@ legend {
 }
 .accordion__panel ul {
   padding-left: 1.25rem;
+}
+.form-bottom-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--color-surface);
+}
+.form-bottom-group:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(255, 214, 10, 0.1);
 }

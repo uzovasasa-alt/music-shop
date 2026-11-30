@@ -76,6 +76,15 @@
               placeholder="Введите электронную почту"
               required
             />
+            <div class="form-row">
+            <label for="comment">Комментарий</label>
+            <textarea
+              id="comment"
+              name="comment"
+              rows="5"
+              placeholder="Например: абракадабра"
+            ></textarea>
+          </div>
           </div>
           <div class="form-row">
             <label for="phone">Номер телефона</label>
@@ -97,6 +106,7 @@
               minlength="6"
               required
             />
+            
           </div>
           <div class="form-row">
             <label for="confirm-password">Подтверждение пароля</label>
@@ -110,22 +120,25 @@
             />
           </div>
         </fieldset>
-        <label class="checkbox-row">
-          <input type="checkbox" name="subscribe" checked />
-          <span>Подписаться на новости и акции</span>
-        </label>
-        <label class="checkbox-row">
-          <input type="checkbox" name="terms" required />
-          <span>Я согласен с правилами магазина</span>
-        </label>
-        <button class="button" type="submit">Зарегистрироваться</button>
+        <div class="form-bottom-group">
+          <label class="checkbox-row">
+            <input type="checkbox" name="subscribe" checked />
+            <span>Подписаться на новости и акции</span>
+          </label>
+          
+          <label class="checkbox-row">
+            <input type="checkbox" name="terms" required />
+            <span>Я согласен с правилами магазина</span>
+          </label>
+          
+          <button class="button" type="submit">Зарегистрироваться</button>
 
-        <p class="form-note">
-          Уже есть аккаунт? <a href="login.html">Войти</a>
-        </p>
+          <p class="form-note">
+            Уже есть аккаунт? <a href="login.html">Войти</a>
+          </p>
+        </div>
       </form>
     </main>
-
     <footer class="site-footer" id="site-footer">
       <p>&copy; <time datetime="2026">2026</time> «Мелодия». Учебный проект.</p>
       <address>
