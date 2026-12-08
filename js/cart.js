@@ -26,3 +26,26 @@ function updateCartCount() {
   });
 }
 updateCartCount();
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".product__form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const product = form.closest(".product");
+      if (!product) return;
+      const id = Number(product.id.replace("product-", ""));
+      if (!id) return;
+      const qty = Number(form.elements.qty?.value) || 1;
+      for (let i = 0; i < qty; i++) {
+        addToCart(id);
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = "Добавлено ✓";
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1000);
+      }
+    });
+  });
+});

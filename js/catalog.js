@@ -25,6 +25,7 @@ function renderCard(product) {
       <p class="card__category">${product.category}</p>
       <p class="card__price">${formatPrice(product.price)}</p>
       ${badge}
+      <button type="button" class="card__add" ${product.inStock ? "" : "disabled"}>В корзину</button>
       <button type="button" class="card__quick">Быстрый просмотр</button>
     </article>
   `;
