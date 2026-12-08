@@ -97,7 +97,51 @@ function initCatalog() {
 
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
-
+  catalog.addEventListener("click", (event) => {
+    const button = event.target.closest(".card__add");
+    if (!button || button.disabled) return;
+    const id = Number(button.closest(".card").dataset.id);
+    addToCart(id);
+    button.textContent = "Добавлено ✓";
+    setTimeout(() => {
+      button.textContent = "В корзину";
+    }, 1000);
+  });
+  const clearBtn = document.querySelector("#cart-clear");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", clearCart);
+  }
+  const profile = document.querySelector("#profile");
+  if (profile) {
+    function loadProfile() {
+      try {
+        return JSON.parse(localStorage.getItem("melody_profile")) || {};
+      } catch (error) {
+        return {};
+      }
+    }
+    function showProfile() {
+      const data = loadProfile();
+      profile.elements.userName.value = data.userName || "";
+      profile.elements.city.value = data.city || "";
+      const text = document.querySelector("#profile-text");
+      if (text) {
+        text.textContent = data.userName
+          ? data.userName + ", " + data.city
+          : "";
+      }
+    }
+    profile.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = {
+        userName: profile.elements.userName.value.trim(),
+        city: profile.elements.city.value.trim(),
+      };
+      localStorage.setItem("melody_profile", JSON.stringify(data));
+      showProfile();
+    });
+    showProfile();
+  }
   render();
 }
 
