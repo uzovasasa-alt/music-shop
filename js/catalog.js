@@ -59,6 +59,12 @@ function readFilters(form) {
     group: f.group.value,
     inStock: f.inStock.checked,
     sort: f.sort.value,
+    minPrice:
+      f.minPrice && f.minPrice.value !== "" ? Number(f.minPrice.value) : 0,
+    maxPrice:
+      f.maxPrice && f.maxPrice.value !== ""
+        ? Number(f.maxPrice.value)
+        : Infinity,
   };
 }
 
@@ -68,19 +74,37 @@ function filterProducts(list, filters) {
       (filters.category === "" || p.category === filters.category) &&
       (filters.group === "" || p.group === filters.group) &&
       (!filters.inStock || p.inStock) &&
-      p.name.toLowerCase().includes(filters.query),
+      (p.name.toLowerCase().includes(filters.query) ||
+        p.description.toLowerCase().includes(filters.query)) &&
+      p.price >= filters.minPrice &&
+      p.price <= filters.maxPrice,
   );
 }
 
 function sortProducts(list, order) {
-  const sorted = [...list];
-  if (order === "price-asc") sorted.sort((a, b) => a.price - b.price);
-  if (order === "price-desc") sorted.sort((a, b) => b.price - a.price);
-  if (order === "name")
-    sorted.sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  return sorted;
-}
+  let result = [...list];
 
+  if (order === "under-1000") {
+    result = result.filter((p) => p.price < 1000);
+  } else if (order === "over-1000") {
+    result = result.filter((p) => p.price >= 1000);
+  }
+
+  if (
+    order === "price-asc" ||
+    order === "under-1000" ||
+    order === "over-1000"
+  ) {
+    result.sort((a, b) => a.price - b.price);
+  }
+  if (order === "price-desc") result.sort((a, b) => b.price - a.price);
+  if (order === "name")
+    result.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  if (order === "name-desc")
+    result.sort((a, b) => b.name.localeCompare(a.name, "ru"));
+
+  return result;
+}
 function initCatalog() {
   const catalog = document.querySelector("#catalog");
   const form = document.querySelector("#filters");
@@ -88,6 +112,9 @@ function initCatalog() {
 
   fillSelect(form.elements.category, products, "category");
   fillSelect(form.elements.group, products, "group");
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
 
   function render() {
     const filters = readFilters(form);
@@ -95,7 +122,9 @@ function initCatalog() {
     const list = sortProducts(filtered, filters.sort);
     renderCatalog(list, catalog);
   }
-
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("input", render);
   form.addEventListener("submit", (event) => event.preventDefault());
   catalog.addEventListener("click", (event) => {

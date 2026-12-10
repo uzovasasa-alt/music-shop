@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Каталог музыкальных инструментов</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
     <header class="site-header">
@@ -12,95 +12,151 @@
       <span class="cart-badge" aria-label="Товаров в корзине">
         🛒 <span class="cart-count">0</span>
       </span>
-      <button type="button"
+      <button
+        type="button"
         class="burger"
         aria-expanded="false"
         aria-controls="main-nav"
-        aria-label="Открыть меню">
-  ☰
-</button>
-<nav class="site-header__nav" id="main-nav" aria-label="Основная навигация">        <a href="../index.html">Главная</a>
-        <a href="../pages/catalog.html" aria-current="page">Каталог</a>
-        <a href="../pages/product.html">Товар</a>
-        <a href="../pages/registration.html">Регистрация</a>
-        <a href="../pages/login.html">Вход</a>
-        <a href="../pages/order.html">Оформление заказа</a>
+        aria-label="Открыть меню"
+      >
+        ☰
+      </button>
+      <nav
+        class="site-header__nav"
+        id="main-nav"
+        aria-label="Основная навигация"
+      >
+        <a href="../index.html">Главная</a>
+        <a href="catalog.html" aria-current="page">Каталог</a>
+        <a href="product.html">Товар</a>
+        <a href="registration.html">Регистрация</a>
+        <a href="login.html">Вход</a>
+        <a href="order.html">Оформление заказа</a>
         <a href="../index.html#site-footer">Контакты</a>
       </nav>
     </header>
+
     <main>
       <h1>Каталог музыкальных инструментов</h1>
+
       <form class="profile" id="profile">
-        <input name = "userName" placeholder="Имя" autocomplete="name" />
-        <input name ="city" placeholder="Город" autocomplete="address-level2" />
+        <input name="userName" placeholder="Имя" autocomplete="name" />
+        <input name="city" placeholder="Город" autocomplete="address-level2" />
         <button type="submit">Сохранить</button>
       </form>
       <p id="profile-text"></p>
+
       <p>
         В каталоге представлены струнные, клавишные и ударные инструменты, а
         также аксессуары для музыкантов.
       </p>
+
       <form class="filters" id="filters" aria-label="Фильтры каталога">
         <label class="filters__field">
           Поиск
           <input
             type="search"
             name="query"
-            placeholder="Название товара"
+            placeholder="Название или описание"
             autocomplete="off"
           />
         </label>
+
         <label class="filters__field">
           Категория
           <select name="category">
             <option value="">Все категории</option>
           </select>
         </label>
+
         <label class="filters__field">
           Группа
           <select name="group">
             <option value="">Любая группа</option>
           </select>
         </label>
+
         <label class="filters__check">
           <input type="checkbox" name="inStock" />
           Только в наличии
         </label>
+
         <label class="filters__field">
           Сортировка
           <select name="sort">
             <option value="default">По умолчанию</option>
             <option value="price-asc">Сначала дешёвые</option>
             <option value="price-desc">Сначала дорогие</option>
-            <option value="name">По названию</option>
+            <option value="name">По названию (А→Я)</option>
+            <option value="name-desc">По названию (Я→А)</option>
+            <option value="under-1000">Цена до 1000 ₽</option>
+            <option value="over-1000">Цена от 1000 ₽</option>
           </select>
         </label>
+
+        <label class="filters__field">
+          Цена от
+          <input
+            type="number"
+            name="minPrice"
+            min="0"
+            step="1"
+            placeholder="0"
+          />
+        </label>
+
+        <label class="filters__field">
+          Цена до
+          <input
+            type="number"
+            name="maxPrice"
+            min="0"
+            step="1"
+            placeholder="100000"
+          />
+        </label>
       </form>
-      <div class="card-tools">
+
+      <div class="cart-tools">
         <button type="button" id="cart-clear">Очистить корзину</button>
       </div>
+
       <section class="catalog" id="catalog" aria-live="polite"></section>
+
       <p><a href="../index.html">Вернуться на главную</a></p>
     </main>
 
     <footer class="site-footer" id="site-footer">
-      <p>&copy; <time datetime="2026">2026</time> «Мелодия». Учебный проект</p>
+      <p>
+        &copy; <time datetime="2026">2026</time> «Мелодия». Учебный проект
+      </p>
       <address>
-        Email: <a href="mailto:info@melody-shop.ru">info@melody-shop.ru</a><br>
+        Email:
+        <a href="mailto:info@melody-shop.ru">info@melody-shop.ru</a><br />
         Телефон: <a href="tel:+79679124567">+7 (967) 912-45-67</a>
       </address>
     </footer>
 
-    <div class="modal" id="quick-view" hidden role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+    <div
+      class="modal"
+      id="quick-view"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quick-view-title"
+    >
       <div class="modal__dialog">
-        <button type="button" class="modal__close" aria-label="Закрыть">&times;</button>
-        <img class="modal__image" alt="">
+        <button type="button" class="modal__close" aria-label="Закрыть">
+          &times;
+        </button>
+        <img class="modal__image" alt="" />
         <h2 class="modal__title" id="quick-view-title"></h2>
         <p class="modal__price"></p>
         <p class="modal__desc"></p>
         <a class="modal__link button" href="#">Подробнее</a>
       </div>
     </div>
+
     <script src="../js/data.js"></script>
     <script src="../js/cart.js"></script>
     <script src="../js/catalog.js"></script>
